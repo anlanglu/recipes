@@ -1,0 +1,126 @@
+% recipe.sty: shared look for every recipe, plus the component system.
+% Compile with XeLaTeX from the latex/ folder (see build.sh and README.md).
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{recipe}[2026/11/29 modular recipes]
+
+\RequirePackage[letterpaper,margin=0.7in,top=0.6in,bottom=0.6in]{geometry}
+\RequirePackage{fontspec}
+\RequirePackage{xeCJK}
+\RequirePackage{xcolor}
+\RequirePackage{etoolbox}
+\RequirePackage{enumitem}
+\RequirePackage{graphicx}
+\RequirePackage{titlesec}
+\RequirePackage{needspace}
+\RequirePackage{multicol}
+
+% ---------- Fonts (falls back to whatever is installed) ----------
+\IfFontExistsTF{Inter}{\setmainfont{Inter}}{%
+  \IfFontExistsTF{Helvetica Neue}{\setmainfont{Helvetica Neue}}{\setmainfont{Latin Modern Sans}}}
+\IfFontExistsTF{WenQuanYi Zen Hei}{\setCJKmainfont[AutoFakeBold=2.5]{WenQuanYi Zen Hei}}{%
+  \IfFontExistsTF{PingFang SC}{\setCJKmainfont[AutoFakeBold=2.5]{PingFang SC}}{%
+    \IfFontExistsTF{Noto Sans CJK SC}{\setCJKmainfont[AutoFakeBold=2.5]{Noto Sans CJK SC}}{}}}
+\xeCJKsetup{CJKecglue={\hskip 0.15em plus 0.05em}}
+\xeCJKDeclareCharClass{Default}{"00B7}  % keep spaces around the · separator
+
+% ---------- Colors ----------
+\definecolor{accent}{HTML}{8A3B12}   % warm brown, same as the old PDFs
+\definecolor{subtle}{HTML}{555555}
+\definecolor{soft}{HTML}{F6EEE8}
+
+% Highlighted amount, e.g. \amt{170 g Asian pear}
+\newcommand{\amt}[1]{\textcolor{accent}{\textbf{#1}}}
+
+% ---------- Page look ----------
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\linespread{1.12}
+\hyphenpenalty=10000 \exhyphenpenalty=10000 \sloppy
+\fontsize{12}{16.5}\selectfont
+\AtBeginDocument{\fontsize{12}{16.5}\selectfont}
+\titleformat{\section}{\needspace{5\baselineskip}\color{accent}\Large\bfseries}{}{0pt}{}
+\titlespacing*{\section}{0pt}{10pt}{3pt}
+\setlist[itemize]{leftmargin=1.4em,itemsep=0pt,topsep=2pt,label=\textcolor{accent}{\small\textbullet}}
+\newlist{steps}{enumerate}{1}
+\setlist[steps]{label=\textcolor{accent}{\textbf{\arabic*.}},leftmargin=2em,itemsep=3pt,topsep=2pt}
+
+% ---------- Language (picks components/<lang>/ and the headings) ----------
+\newcommand{\RecipeLang}{en}
+\newcommand{\L@shopping}{Shopping list}
+\newcommand{\L@tips}{Tips}
+\newcommand{\SetRecipeLanguage}[1]{%
+  \renewcommand{\RecipeLang}{#1}%
+  \ifstrequal{#1}{zh}{%
+    \renewcommand{\L@shopping}{采购清单}\renewcommand{\L@tips}{小贴士}}{}}
+
+% ---------- Components ----------
+% A component file (components/<lang>/<name>.tex) says:
+%   \ComponentTitle{Dough}
+%   \ComponentShopping{ \item \amt{425 g} all-purpose flour }
+%   \ComponentSteps{ \item Mix \amt{425 g flour} with ... }
+%   \ComponentTips{ \item ... }          (optional)
+% \LoadComponent{name} in the preamble reads it; the shopping list
+% lists loaded parts in the order they were loaded.
+\newcommand{\rc@cur}{}
+\newcommand{\rc@loaded}{}
+\newcommand{\ComponentTitle}[1]{\csgdef{comp@\rc@cur @title}{#1}}
+\newcommand{\ComponentShopping}[1]{\csgdef{comp@\rc@cur @shop}{#1}}
+\newcommand{\ComponentSteps}[1]{\csgdef{comp@\rc@cur @steps}{#1}}
+\newcommand{\ComponentTips}[1]{\csgdef{comp@\rc@cur @tips}{#1}}
+\newcommand{\LoadComponent}[1]{%
+  \forcsvlist{\LoadOneComponent}{#1}}
+\newcommand{\LoadOneComponent}[1]{%
+  \ifcsdef{comp@#1@loaded}{}{%
+    \renewcommand{\rc@cur}{#1}%
+    \IfFileExists{components/\RecipeLang/#1.tex}%
+      {\input{components/\RecipeLang/#1.tex}}%
+      {\PackageError{recipe}{No component components/\RecipeLang/#1.tex}{Check the name.}}%
+    \csgdef{comp@#1@loaded}{}%
+    \listxadd{\rc@loaded}{#1}}}
+
+% Extra shopping lines that belong to the recipe, not to a component
+\newcommand{\r@extrashop}{}
+\newcommand{\ExtraShopping}[1]{\gappto{\r@extrashop}{#1}}
+% Extra tips for this recipe only
+\newcommand{\r@extratips}{}
+\newcommand{\ExtraTips}[1]{\gappto{\r@extratips}{#1}}
+
+% ---------- Body commands ----------
+\newcounter{r@section}
+% \RecipeTitle{Title}{one-line description}
+\newcommand{\RecipeTitle}[2]{%
+  {\color{accent}\fontsize{26}{32}\selectfont\bfseries #1\par}
+  \vspace{2pt}{\color{subtle}\large #2\par}\vspace{8pt}}
+% \RecipePhoto{file in photos/}
+\newcommand{\RecipePhoto}[2][0.62\linewidth]{%
+  \begin{center}\includegraphics[width=#1,height=0.27\textheight,keepaspectratio]{photos/#2}\end{center}}
+% Shopping list from every loaded component, then any \ExtraShopping lines
+\newcommand{\do@shop}[1]{\csuse{comp@#1@shop}}
+\newcommand{\ShoppingList}{%
+  \section*{\L@shopping}
+  \begin{itemize}\forlistloop{\do@shop}{\rc@loaded}\r@extrashop\end{itemize}}
+% A numbered section heading: \Section{Prep}
+\newcommand{\Section}[1]{\stepcounter{r@section}\section*{\ther@section.\ #1}}
+% Just the steps of a component, numbered on from the last step
+\newcommand{\StepsOf}[1]{%
+  \ifcsdef{comp@#1@steps}{}{\PackageError{recipe}{Component #1 not loaded}{Add \string\LoadComponent{#1} to the preamble.}}%
+  \ifcsdef{r@started}{\begin{steps}[resume]}{\csgdef{r@started}{}\begin{steps}}%
+  \csuse{comp@#1@steps}\end{steps}}
+% Steps written straight in the recipe file: \LocalSteps{\item ...}
+\newcommand{\LocalSteps}[1]{%
+  \ifcsdef{r@started}{\begin{steps}[resume]}{\csgdef{r@started}{}\begin{steps}}#1\end{steps}}
+% The usual way: heading + steps.  \Component{name} or \Component[New title]{name}
+\newcommand{\Component}[2][]{%
+  \ifstrempty{#1}{\Section{\csuse{comp@#2@title}}}{\Section{#1}}\StepsOf{#2}}
+% Tips from every loaded component, plus \ExtraTips
+\newcommand{\do@tips}[1]{\ifcsdef{comp@#1@tips}{\csuse{comp@#1@tips}}{}}
+\newcommand{\TipsList}{%
+  \newcommand{\t@all}{}%
+  \forlistloop{\do@tipcollect}{\rc@loaded}%
+  \ifdefempty{\t@all}{\ifdefempty{\r@extratips}{}{\t@print}}{\t@print}}
+\newcommand{\do@tipcollect}[1]{\ifcsdef{comp@#1@tips}{\appto{\t@all}{x}}{}}
+\newcommand{\t@print}{\section*{\L@tips}\begin{itemize}\forlistloop{\do@tips}{\rc@loaded}\r@extratips\end{itemize}}
+% Source line at the bottom
+\newcommand{\Credit}[1]{\vspace{10pt}{\color{subtle}\small #1\par}}
+\endinput

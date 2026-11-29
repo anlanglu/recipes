@@ -1,0 +1,22 @@
+\documentclass{article}
+\usepackage{recipe}
+\SetRecipeLanguage{zh}
+\LoadComponent{dumpling-dough, sanxian-filling, huajiao-water, dumpling-wrappers, dumpling-fold, dumpling-boil}
+% Chinese numbering for section headings: 一、二、三…
+\renewcommand{\Section}[1]{\stepcounter{r@section}\section*{\chinesenum{\value{r@section}}、#1}}
+\newcommand{\chinesenum}[1]{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+
+\begin{document}
+\RecipeTitle{三鲜水饺}{猪肉、虾仁、韭菜、鸡蛋 · 约48个 · 操作约1小时45分钟，另需醒面和冷藏约1小时30分钟}
+\ShoppingList
+
+\Component{dumpling-dough}
+\Component{huajiao-water}
+\Component{sanxian-filling}
+\Component{dumpling-wrappers}
+\Component{dumpling-fold}
+\Component{dumpling-boil}
+
+\TipsList
+\Credit{改编自 America's Test Kitchen（Kelly Song）。改动：用花椒水代替鸡汤；用肥一点的肉馅代替猪油（普通肉馅可加26克食用油）。}
+\end{document}

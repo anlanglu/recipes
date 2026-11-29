@@ -1,0 +1,22 @@
+% Copy to recipes/<name>.tex (no leading underscore) and run: sh build.sh recipes/<name>.tex
+\documentclass{article}
+\usepackage{recipe}
+\SetRecipeLanguage{en}          % en or zh (picks components/en or components/zh)
+\LoadComponent{dumpling-dough, my-filling, dumpling-wrappers, dumpling-fold, dumpling-boil}
+% \ExtraShopping{\item Anything not covered by a component}
+% \ExtraTips{\item A tip just for this recipe}
+
+\begin{document}
+\RecipeTitle{Recipe name}{What it is · serves 4 · about 1 hour}
+% \RecipePhoto{my-photo.jpg}     % file in photos/
+\ShoppingList
+
+\Component{dumpling-dough}
+\Component{my-filling}
+\Component{dumpling-wrappers}
+\Component{dumpling-fold}
+\Component{dumpling-boil}
+
+\TipsList
+\Credit{Where it came from.}
+\end{document}
