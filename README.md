@@ -9,7 +9,7 @@ pasta, and so on.
 
 - `recipe.sty`: the shared look (brown highlighted amounts, shopping list, numbered steps) and the component commands.
 - `components/en/`, `components/zh/`: one file per part, in English and Chinese. Same file name in both folders.
-- `recipes/`: one short file per dish.
+- `recipes/`: one short file per dish. A Chinese version is named with the Chinese dish name, not pinyin (`recipes/三鲜水饺.tex` builds `pdf/三鲜水饺.pdf`).
 - `photos/`: pictures used by `\RecipePhoto`.
 - `pdf/`: the rendered recipes.
 - `build.sh`: builds everything in `recipes/` into `pdf/`.
