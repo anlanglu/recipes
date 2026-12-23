@@ -24,6 +24,7 @@ pasta, and so on.
 | `dumpling-boil` | Boil in two batches, vinegar to serve, freezing tip |
 | `huajiao-water` | 花椒水, about 60 g |
 | `sanxian-filling` | 三鲜 pork, shrimp, chive and egg filling (uses 花椒水) |
+| `pork-cabbage-filling` | 猪肉白菜 pork and napa cabbage filling (uses 花椒水) |
 | `galbi-sauce` | Pear and soy braising sauce |
 | `galbi-sear` | Sear ribs, sauté onion and garlic |
 | `galbi-braise` | Oven braise at 325°F with chestnuts, jujubes, carrots |
