@@ -32,8 +32,12 @@ pasta, and so on.
 | `cauliflower-alfredo-sauce` | Cauliflower Alfredo with whole milk |
 | `seared-chicken` | 500 g seared, sliced chicken |
 | `alfredo-pasta` | 400 g fettuccine tossed with the sauce |
+| `torn-tofu-fry` | 450 g firm tofu torn by hand and pan-fried golden |
+| `scallion-garlic-fry` | 大葱 and garlic fried first and set aside |
+| `congshao-sauce` | Light and dark soy, sugar and oyster sauce for 葱烧 |
+| `congshao-braise` | Simmer tofu in the sauce, thicken, add leek greens |
 
-Dumplings come in both languages; the rest are English only for now.
+Dumplings and 葱烧豆腐 come in both languages; the rest are English only for now.
 
 ## Make a new recipe from parts
 

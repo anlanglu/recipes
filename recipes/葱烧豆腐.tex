@@ -1,0 +1,23 @@
+\documentclass{article}
+\usepackage{recipe}
+\SetRecipeLanguage{zh}
+\LoadComponent{torn-tofu-fry, scallion-garlic-fry, congshao-sauce, congshao-braise}
+\ExtraShopping{\item \amt{20克} 食用油}
+% Chinese numbering for section headings: 一、二、三…
+\renewcommand{\Section}[1]{\stepcounter{r@section}\section*{\chinesenum{\value{r@section}}、#1}}
+\newcommand{\chinesenum}[1]{\ifcase#1\or 一\or 二\or 三\or 四\or 五\or 六\or 七\or 八\or 九\or 十\fi}
+
+\begin{document}
+\RecipeTitle{葱烧豆腐}{北豆腐、大葱 · 2人份 · 约20分钟}
+\ShoppingList
+
+\Section{准备}
+\LocalSteps{\item \amt{450克北豆腐}用手掰成一口大小的块，用厨房纸吸干水分。}
+\StepsOf{congshao-sauce}
+\Component{scallion-garlic-fry}
+\Component{torn-tofu-fry}
+\Component{congshao-braise}
+
+\TipsList
+\Credit{Grace做的葱烧豆腐，按你的改法。}
+\end{document}
